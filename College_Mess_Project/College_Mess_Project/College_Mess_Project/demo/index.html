@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lunch service calculator</title>
+<style>*{box-sizing:border-box}body{max-width:680px;margin:48px auto;padding:0 20px;font:17px/1.5 system-ui;color:#172236}h1,h2{color:#174ea6}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}input{display:block;width:100%;padding:10px;font:inherit;margin-top:4px;border:1px solid #718299;border-radius:4px}button{background:#154799;color:white;font:inherit;border:0;padding:12px;cursor:pointer}output{display:block;padding:16px;background:#edf4ff;font-weight:600}small{color:#364863}</style>
+<h1>Lunch service calculator</h1><p>Enter one lunch service to compare waste per meal. The starting values are Monday's sample data.</p>
+<form id="lunch"><label>Confirmed lunches<input type="number" min="0" required value="95"></label><label>Meals served<input type="number" min="1" required value="100"></label><label>Unserved food discarded (kg)<input type="number" min="0" step="any" required value="4"></label><label>Plate leftovers (kg)<input type="number" min="0" step="any" required value="2"></label><button>Calculate results</button></form><h2>Service summary</h2><output id="result" aria-live="polite"></output><p><small>Attendance gap = meals served minus confirmed lunches. Entries stay in this page until it closes.</small></p>
+<script src="calculator.js"></script><script>
+const form = document.getElementById("lunch");
+function showResults(){
+ try {
+   const values = Array.from(form.querySelectorAll("input"), input => input.valueAsNumber);
+   const summary = calculateLunch(...values);
+   document.getElementById("result").textContent = "Attendance gap: " + summary.gap + " meals. Unserved waste: " + summary.unserved.toFixed(1) + " g/meal. Plate waste: " + summary.plate.toFixed(1) + " g/meal.";
+ } catch(error) { document.getElementById("result").textContent=error.message; }
+}
+form.addEventListener("submit", event => {event.preventDefault();showResults();});
+form.addEventListener("input", () => {document.getElementById("result").textContent="Select Calculate results to update.";});
+showResults();
+</script></html>

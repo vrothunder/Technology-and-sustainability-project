@@ -1,0 +1,7 @@
+PASS  Monday sample: +5 meals, 40 g and 20 g per meal
+PASS  Fewer diners than confirmed, zero waste
+PASS  Reject zero meals
+PASS  Reject negative waste
+PASS  Reject fractional attendance
+PASS  Reject missing weight
+PASS  Five sample lunches: 500 meals, 30 g unserved and 20 g plate waste per meal
